@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='light'] body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+:root[data-theme='light'] [class*='bg-[#050814]'] {
+  background-color: rgb(248 250 252 / 88%) !important;
+}
+
+:root[data-theme='light'] [class*='bg-[#0a0f24]'],
+:root[data-theme='light'] [class*='bg-[#0c1430]'] {
+  background-color: rgb(255 255 255 / 84%) !important;
+}
+
+:root[data-theme='light'] [class*='bg-white/[0.03]'],
+:root[data-theme='light'] [class*='bg-white/5'] {
+  background-color: rgb(15 23 42 / 4%) !important;
+}
+
+:root[data-theme='light'] [class~='text-white'] {
+  color: #0f172a !important;
+}
+
+:root[data-theme='light'] [class*='text-slate-'] {
+  color: #475569 !important;
+}
+
+:root[data-theme='light'] [class~='text-[#00f0ff]'] {
+  color: #007f99 !important;
+}
+
+:root[data-theme='light'] [class~='border-t-[#00f0ff]'] {
+  border-top-color: #007f99 !important;
+}
+
+:root[data-theme='light'] [class*='border-white'] {
+  border-color: rgb(15 23 42 / 16%) !important;
+}
+
+:root[data-theme='dark'] [class~='text-slate-200'] {
+  color: #f1f5f9 !important;
+}
+
+:root[data-theme='dark'] [class~='text-slate-300'] {
+  color: #e2e8f0 !important;
+}
+
+:root[data-theme='dark'] [class~='text-slate-400'] {
+  color: #cbd5e1 !important;
+}
+
+:root[data-theme='dark'] [class~='text-slate-500'] {
+  color: #94a3b8 !important;
+}
+
+:root[data-theme='light'] input,
+:root[data-theme='light'] select,
+:root[data-theme='light'] textarea {
+  background-color: rgb(255 255 255 / 92%) !important;
+  border-color: rgb(15 23 42 / 20%) !important;
+  color: #0f172a !important;
+}
+
+:root[data-theme='light'] input::placeholder,
+:root[data-theme='light'] textarea::placeholder {
+  color: #64748b;
+}
+
+:root[data-theme='light'] .text-gradient {
+  background-image: linear-gradient(135deg, #0f172a 0%, #007f99 55%, #4f46e5 100%);
+}
+
+:root[data-theme='light'] #webgl-canvas {
+  filter: brightness(1.2) saturate(0.6);
+  opacity: 0.45;
+}
+
+:root[data-theme='light'] #webgl-canvas + div {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgb(248 250 252 / 52%) 0%,
+    rgb(248 250 252 / 78%) 100%
+  ) !important;
+}
