@@ -3,7 +3,7 @@ import vertexLogo from './assets/vertex-workforce-logo.png';
 function SiteFooter({ navLinks, solutions }) {
   return (
     <footer
-      className="relative z-10 mt-auto border-t border-white/10 bg-[#050814]/70 px-4 py-10 backdrop-blur-md"
+      className="relative z-10 mt-auto border-t border-white/10 bg-[#050814]/70 px-4 py-10 backdrop-blur-md reveal"
       style={{ paddingBottom: 'calc(2.5rem + env(safe-area-inset-bottom, 0px))' }}
     >
       <div className="mx-auto max-w-7xl">
@@ -63,7 +63,7 @@ function SiteFooter({ navLinks, solutions }) {
             </h2>
             <a
               href="/contact"
-              className="mb-4 inline-flex rounded-full bg-gradient-to-r from-[#00f0ff] to-[#6366f1] px-4 py-2 text-sm font-semibold text-[#050814] transition-opacity hover:opacity-90"
+              className="motion-button mb-4 inline-flex rounded-full bg-gradient-to-r from-[#00f0ff] to-[#6366f1] px-4 py-2 text-sm font-semibold text-[#050814] transition-opacity hover:opacity-90"
             >
               Request an IT proposal
             </a>

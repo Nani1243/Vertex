@@ -1,6 +1,7 @@
 import vertexLogo from './assets/vertex-workforce-logo.png';
 import SiteFooter from './SiteFooter.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
+import AnimatedStat from './AnimatedStat.jsx';
 
 function SolutionsPage({ theme, onToggleTheme, navLinks, solutions, featureHighlights, stats }) {
   return (
@@ -17,8 +18,8 @@ function SolutionsPage({ theme, onToggleTheme, navLinks, solutions, featureHighl
           <nav aria-label="Main navigation" className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
             <a className="transition-colors hover:text-[#00f0ff]" href="/#home">Home</a>
             <span aria-current="page" className="font-semibold text-[#00f0ff]">Solutions</span>
-            <a className="transition-colors hover:text-[#00f0ff]" href="/#impact">Expertise</a>
-            <a className="transition-colors hover:text-[#00f0ff]" href="/#about">About</a>
+            <a className="transition-colors hover:text-[#00f0ff]" href="/expertise">Expertise</a>
+            <a className="transition-colors hover:text-[#00f0ff]" href="/about">About</a>
           </nav>
           <div className="flex items-center gap-2">
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
@@ -33,7 +34,7 @@ function SolutionsPage({ theme, onToggleTheme, navLinks, solutions, featureHighl
       </header>
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-20 pt-16 sm:px-6 sm:pt-20 lg:px-8">
-        <div className="mx-auto mb-12 max-w-3xl text-center">
+        <div className="reveal mx-auto mb-12 max-w-3xl text-center">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#00f0ff]">
             Workforce & technology
           </p>
@@ -50,7 +51,8 @@ function SolutionsPage({ theme, onToggleTheme, navLinks, solutions, featureHighl
           {solutions.map((solution, index) => (
             <article
               key={solution.title}
-              className="flex h-full flex-col rounded-3xl border border-white/10 bg-[#0a0f24]/75 p-7 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-colors hover:border-[#00f0ff]/40 sm:p-8"
+              className="motion-card reveal flex h-full flex-col rounded-3xl border border-white/10 bg-[#0a0f24]/75 p-7 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8"
+              style={{ '--reveal-delay': `${index * 90}ms` }}
             >
               <span className="mb-5 text-sm font-semibold tracking-[0.18em] text-[#00f0ff]">
                 {String(index + 1).padStart(2, '0')}
@@ -67,7 +69,7 @@ function SolutionsPage({ theme, onToggleTheme, navLinks, solutions, featureHighl
               </ul>
               <a
                 href="/contact"
-                className="mt-7 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#00f0ff] transition-colors hover:text-white"
+                className="motion-button mt-7 inline-flex w-fit items-center gap-2 text-sm font-semibold text-[#00f0ff] transition-colors hover:text-white"
               >
                 Discuss this solution <span aria-hidden="true">→</span>
               </a>
@@ -76,7 +78,7 @@ function SolutionsPage({ theme, onToggleTheme, navLinks, solutions, featureHighl
         </div>
 
         <section className="mt-20">
-          <div className="mb-9 max-w-3xl">
+          <div className="reveal mb-9 max-w-3xl">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#00f0ff]">
               The Vertex difference
             </p>
@@ -88,10 +90,11 @@ function SolutionsPage({ theme, onToggleTheme, navLinks, solutions, featureHighl
           </div>
 
           <div className="grid gap-5 md:grid-cols-3">
-            {featureHighlights.map((feature) => (
+            {featureHighlights.map((feature, index) => (
               <article
                 key={feature.badge}
-                className="rounded-2xl border border-white/10 bg-[#0a0f24]/75 p-6 backdrop-blur-xl"
+                className="motion-card reveal rounded-2xl border border-white/10 bg-[#0a0f24]/75 p-6 backdrop-blur-xl"
+                style={{ '--reveal-delay': `${index * 90}ms` }}
               >
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#00f0ff]">
                   {feature.badge}
@@ -112,16 +115,22 @@ function SolutionsPage({ theme, onToggleTheme, navLinks, solutions, featureHighl
         </section>
 
         <section className="mt-20 rounded-3xl border border-white/10 bg-[#0a0f24]/75 p-7 backdrop-blur-xl sm:p-10">
-          <div className="mb-8 max-w-2xl">
+          <div className="reveal mb-8 max-w-2xl">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-[#00f0ff]">
               Our impact
             </p>
             <h2 className="text-3xl font-bold">A record built on long-term partnerships.</h2>
           </div>
           <div className="grid grid-cols-2 gap-6 text-center lg:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="space-y-1">
-                <p className="text-3xl font-bold text-[#00f0ff] sm:text-4xl">{stat.value}</p>
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className="reveal space-y-1"
+                style={{ '--reveal-delay': `${index * 90}ms` }}
+              >
+                <p className="text-3xl font-bold text-[#00f0ff] sm:text-4xl">
+                  <AnimatedStat value={stat.value} />
+                </p>
                 <p className="font-semibold">{stat.label}</p>
                 <p className="text-xs leading-5 text-slate-400">{stat.sub}</p>
               </div>
@@ -138,7 +147,7 @@ function SolutionsPage({ theme, onToggleTheme, navLinks, solutions, featureHighl
           </div>
           <a
             href="/contact"
-            className="inline-flex shrink-0 rounded-full bg-gradient-to-r from-[#00f0ff] to-[#6366f1] px-6 py-3 font-semibold text-[#050814] transition-opacity hover:opacity-90"
+            className="motion-button inline-flex shrink-0 rounded-full bg-gradient-to-r from-[#00f0ff] to-[#6366f1] px-6 py-3 font-semibold text-[#050814] transition-opacity hover:opacity-90"
           >
             Request a proposal
           </a>

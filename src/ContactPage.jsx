@@ -40,15 +40,6 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
 
   return (
     <div className="relative z-10 flex min-h-screen flex-col overflow-x-hidden font-sans text-white antialiased">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none fixed inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at 75% 15%, rgba(14,165,233,.15), transparent 38%), radial-gradient(circle at 15% 80%, rgba(99,102,241,.12), transparent 42%)',
-        }}
-      />
-
       <header className="relative z-10 border-b border-white/10 bg-[#050814]/75 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="/#home" aria-label="Vertex Workforce Solutions home">
@@ -61,8 +52,8 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
           <nav aria-label="Main navigation" className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
             <a className="transition-colors hover:text-[#00f0ff]" href="/#home">Home</a>
             <a className="transition-colors hover:text-[#00f0ff]" href="/solutions">Solutions</a>
-            <a className="transition-colors hover:text-[#00f0ff]" href="/#impact">Expertise</a>
-            <a className="transition-colors hover:text-[#00f0ff]" href="/#about">About</a>
+            <a className="transition-colors hover:text-[#00f0ff]" href="/expertise">Expertise</a>
+            <a className="transition-colors hover:text-[#00f0ff]" href="/about">About</a>
             <span aria-current="page" className="font-semibold text-[#00f0ff]">Contact</span>
           </nav>
           <div className="flex items-center gap-2">
@@ -78,7 +69,7 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
       </header>
 
       <main className="relative z-10 mx-auto w-full max-w-7xl flex-1 px-4 pb-20 pt-16 sm:px-6 sm:pt-20 lg:px-8">
-        <div className="mb-12 max-w-3xl">
+        <div className="reveal mb-12 max-w-3xl">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#00f0ff]">
             Contact Vertex · Texas, USA
           </p>
@@ -92,8 +83,8 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <aside className="space-y-5">
-            <section className="rounded-3xl border border-white/10 bg-[#0a0f24]/85 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8">
+          <aside className="reveal space-y-5">
+            <section className="motion-card rounded-3xl border border-white/10 bg-[#0a0f24]/85 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8">
               <h2 className="text-xl font-semibold">Support & enquiries</h2>
               <p className="mt-2 text-sm leading-6 text-slate-400">
                 Contact us directly, or use the form and we’ll respond to your request.
@@ -127,7 +118,7 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
 
           </aside>
 
-          <section className="rounded-3xl border border-white/10 bg-[#0a0f24]/85 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8 lg:p-10">
+          <section className="motion-card reveal rounded-3xl border border-white/10 bg-[#0a0f24]/85 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8 lg:p-10">
             <h2 className="text-2xl font-semibold">Send us an enquiry</h2>
             <p className="mt-2 text-sm leading-6 text-slate-400">
               Tell us what you need help with and our team will follow up.
@@ -211,7 +202,7 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-[#00f0ff] to-[#6366f1] px-7 py-4 font-semibold text-[#050814] transition-opacity hover:opacity-90 sm:w-auto"
+                className="motion-button inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-[#00f0ff] to-[#6366f1] px-7 py-4 font-semibold text-[#050814] transition-opacity hover:opacity-90 sm:w-auto"
               >
                 Prepare enquiry email
               </button>
@@ -223,7 +214,7 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
           </section>
         </div>
 
-        <section className="mt-10 overflow-hidden rounded-3xl border border-white/10 bg-[#0a0f24]/85 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8">
+        <section className="motion-card reveal mt-10 overflow-hidden rounded-3xl border border-white/10 bg-[#0a0f24]/85 p-6 shadow-[0_8px_32px_rgba(0,0,0,0.35)] backdrop-blur-xl sm:p-8">
           <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <h2 className="text-2xl font-semibold">Find us</h2>
@@ -235,7 +226,7 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
               href={MAP_DIRECTIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-[#00f0ff]/40 px-5 py-3 text-sm font-semibold text-[#00f0ff] transition-colors hover:bg-[#00f0ff]/10"
+              className="motion-button inline-flex w-fit items-center gap-2 rounded-full border border-[#00f0ff]/40 px-5 py-3 text-sm font-semibold text-[#00f0ff] transition-colors hover:bg-[#00f0ff]/10"
             >
               Open in Google Maps
               <span aria-hidden="true">↗</span>
