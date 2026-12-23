@@ -39,7 +39,7 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
   };
 
   return (
-    <div className="relative z-10 flex min-h-screen flex-col overflow-x-hidden font-sans text-white antialiased">
+    <div className="relative z-10 flex min-h-screen flex-col overflow-x-clip font-sans text-white antialiased">
       <header className="relative z-10 border-b border-white/10 bg-[#050814]/75 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="/#home" aria-label="Vertex Workforce Solutions home">
@@ -235,7 +235,7 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
           <iframe
             title="Google Maps search for Vertex Workforce Solutions in Texas"
             src="https://www.google.com/maps?q=Vertex%20Workforce%20Solutions%20LLC%2C%20Texas%2C%20USA&output=embed"
-            className="h-[320px] w-full rounded-2xl border-0 sm:h-[400px] lg:h-[480px]"
+            className="pointer-events-none h-[320px] w-full rounded-2xl border-0 sm:h-[400px] lg:h-[480px]"
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
             allowFullScreen

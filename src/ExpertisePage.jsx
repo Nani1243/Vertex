@@ -57,7 +57,7 @@ const ASSESSMENT_FOCUS = [
 
 function ExpertisePage({ theme, onToggleTheme, navLinks, solutions }) {
   return (
-    <div className="relative z-10 flex min-h-screen flex-col overflow-x-hidden font-sans text-white antialiased">
+    <div className="relative z-10 flex min-h-screen flex-col overflow-x-clip font-sans text-white antialiased">
       <header className="relative z-10 border-b border-white/10 bg-[#050814]/75 backdrop-blur-xl">
         <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <a href="/#home" aria-label="Vertex Workforce Solutions home">
