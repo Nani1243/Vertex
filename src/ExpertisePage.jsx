@@ -1,6 +1,5 @@
 import vertexLogo from './assets/vertex-workforce-logo.png';
 import SiteFooter from './SiteFooter.jsx';
-import ThemeToggle from './ThemeToggle.jsx';
 
 const EXPERTISE_DOMAINS = [
   {
@@ -55,7 +54,7 @@ const ASSESSMENT_FOCUS = [
   },
 ];
 
-function ExpertisePage({ theme, onToggleTheme, navLinks, solutions }) {
+function ExpertisePage({ navLinks, solutions }) {
   return (
     <div className="relative z-10 flex min-h-screen flex-col overflow-x-clip font-sans text-white antialiased">
       <header className="relative z-10 border-b border-white/10 bg-[#050814]/75 backdrop-blur-xl">
@@ -85,7 +84,6 @@ function ExpertisePage({ theme, onToggleTheme, navLinks, solutions }) {
             )}
           </nav>
           <div className="flex items-center gap-2">
-            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             <a
               href="/contact"
               className="motion-button rounded-full bg-gradient-to-r from-[#00f0ff] to-[#6366f1] px-3 py-2 text-sm font-semibold text-[#050814] transition-opacity hover:opacity-90 sm:px-4"

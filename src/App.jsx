@@ -1,11 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import vertexLogo from './assets/vertex-workforce-logo.png';
 import AboutPage from './AboutPage.jsx';
 import ContactPage from './ContactPage.jsx';
 import ExpertisePage from './ExpertisePage.jsx';
 import SolutionsPage from './SolutionsPage.jsx';
 import SiteFooter from './SiteFooter.jsx';
-import ThemeToggle from './ThemeToggle.jsx';
 import AnimatedStat from './AnimatedStat.jsx';
 
 // Feature tab content data for the "Why Vertex" interactive section.
@@ -125,7 +124,7 @@ function PageLoadingOverlay() {
 }
 
 // Top navigation bar with responsive mobile drawer.
-function Navbar({ mobileMenuOpen, onToggleMobile, onCloseMobile, theme, onToggleTheme }) {
+function Navbar({ mobileMenuOpen, onToggleMobile, onCloseMobile }) {
   return (
     <header
       className="fixed top-0 left-0 right-0 z-40 bg-[#050814]/70 backdrop-blur-xl border-b border-white/[0.08]"
@@ -150,7 +149,6 @@ function Navbar({ mobileMenuOpen, onToggleMobile, onCloseMobile, theme, onToggle
           </nav>
 
           <div className="flex items-center gap-3">
-            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             <a
               href="/contact"
               className="hidden sm:inline-flex px-5 py-2.5 rounded-full text-sm font-semibold bg-gradient-to-r from-[#00f0ff] to-[#6366f1] text-[#050814] hover:opacity-95 transition-opacity"
@@ -193,7 +191,7 @@ function Navbar({ mobileMenuOpen, onToggleMobile, onCloseMobile, theme, onToggle
 }
 
 // Root application component.
-function HomePage({ theme, onToggleTheme }) {
+function HomePage() {
   const [activeTab, setActiveTab] = useState('vetting');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -212,12 +210,12 @@ function HomePage({ theme, onToggleTheme }) {
       <SiteBackground />
       <PageLoadingOverlay />
       <style>{`
-        :root { color-scheme: dark; }
+        :root { color-scheme: light; }
         *, *::before, *::after { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         .font-display { font-family: 'Space Grotesk', sans-serif; }
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #050814; }
+        ::-webkit-scrollbar-track { background: #e6f5ef; }
         ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00f0ff, #6366f1); border-radius: 4px; }
         @keyframes scrollWheel {
           0% { transform: translateY(0); opacity: 1; }
@@ -234,8 +232,6 @@ function HomePage({ theme, onToggleTheme }) {
           mobileMenuOpen={mobileMenuOpen}
           onToggleMobile={() => setMobileMenuOpen((prev) => !prev)}
           onCloseMobile={() => setMobileMenuOpen(false)}
-          theme={theme}
-          onToggleTheme={onToggleTheme}
         />
 
         {/* Hero Section */}
@@ -416,14 +412,12 @@ function HomePage({ theme, onToggleTheme }) {
   );
 }
 
-function ContactRoute({ theme, onToggleTheme }) {
+function ContactRoute() {
   return (
     <div className="min-h-screen bg-[#050814]">
       <SiteBackground />
       <PageLoadingOverlay />
       <ContactPage
-        theme={theme}
-        onToggleTheme={onToggleTheme}
         navLinks={NAV_LINKS}
         solutions={SOLUTIONS}
       />
@@ -431,14 +425,12 @@ function ContactRoute({ theme, onToggleTheme }) {
   );
 }
 
-function SolutionsRoute({ theme, onToggleTheme }) {
+function SolutionsRoute() {
   return (
     <div className="min-h-screen bg-[#050814]">
       <SiteBackground />
       <PageLoadingOverlay />
       <SolutionsPage
-        theme={theme}
-        onToggleTheme={onToggleTheme}
         navLinks={NAV_LINKS}
         solutions={SOLUTIONS}
         featureHighlights={Object.values(FEATURE_TABS)}
@@ -448,14 +440,12 @@ function SolutionsRoute({ theme, onToggleTheme }) {
   );
 }
 
-function AboutRoute({ theme, onToggleTheme }) {
+function AboutRoute() {
   return (
     <div className="min-h-screen bg-[#050814]">
       <SiteBackground />
       <PageLoadingOverlay />
       <AboutPage
-        theme={theme}
-        onToggleTheme={onToggleTheme}
         navLinks={NAV_LINKS}
         solutions={SOLUTIONS}
         featureHighlights={Object.values(FEATURE_TABS)}
@@ -465,14 +455,12 @@ function AboutRoute({ theme, onToggleTheme }) {
   );
 }
 
-function ExpertiseRoute({ theme, onToggleTheme }) {
+function ExpertiseRoute() {
   return (
     <div className="min-h-screen bg-[#050814]">
       <SiteBackground />
       <PageLoadingOverlay />
       <ExpertisePage
-        theme={theme}
-        onToggleTheme={onToggleTheme}
         navLinks={NAV_LINKS}
         solutions={SOLUTIONS}
       />
@@ -481,17 +469,6 @@ function ExpertiseRoute({ theme, onToggleTheme }) {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(() =>
-    window.localStorage.getItem('vertex-theme') === 'light' ? 'light' : 'dark'
-  );
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    window.localStorage.setItem('vertex-theme', theme);
-  }, [theme]);
-
-  const onToggleTheme = () => {
-    setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
-  };
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll('.reveal'));
@@ -521,11 +498,11 @@ export default function App() {
     return () => observer.disconnect();
   }, [path]);
 
-  if (path === '/contact') return <ContactRoute theme={theme} onToggleTheme={onToggleTheme} />;
-  if (path === '/solutions') return <SolutionsRoute theme={theme} onToggleTheme={onToggleTheme} />;
+  if (path === '/contact') return <ContactRoute />;
+  if (path === '/solutions') return <SolutionsRoute />;
   if (path === '/about' || path === '/about-us') {
-    return <AboutRoute theme={theme} onToggleTheme={onToggleTheme} />;
+    return <AboutRoute />;
   }
-  if (path === '/expertise') return <ExpertiseRoute theme={theme} onToggleTheme={onToggleTheme} />;
-  return <HomePage theme={theme} onToggleTheme={onToggleTheme} />;
+  if (path === '/expertise') return <ExpertiseRoute />;
+  return <HomePage />;
 }

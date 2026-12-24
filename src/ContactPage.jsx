@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import vertexLogo from './assets/vertex-workforce-logo.png';
 import SiteFooter from './SiteFooter.jsx';
-import ThemeToggle from './ThemeToggle.jsx';
 
 const MAP_DIRECTIONS_URL =
   'https://www.google.com/maps/dir/?api=1&destination=Vertex%20Workforce%20Solutions%20LLC%2C%20Texas%2C%20USA';
@@ -9,7 +8,7 @@ const MAP_DIRECTIONS_URL =
 const contactFieldClass =
   'w-full rounded-xl border border-white/15 bg-[#050814]/70 px-4 py-3.5 text-white placeholder-slate-500 focus:border-[#00f0ff] focus:outline-none';
 
-function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
+function ContactPage({ navLinks, solutions }) {
   const [formStatus, setFormStatus] = useState('');
 
   const handleInquirySubmit = (event) => {
@@ -57,7 +56,6 @@ function ContactPage({ theme, onToggleTheme, navLinks, solutions }) {
             <span aria-current="page" className="font-semibold text-[#00f0ff]">Contact</span>
           </nav>
           <div className="flex items-center gap-2">
-            <ThemeToggle theme={theme} onToggle={onToggleTheme} />
             <a
               href="/#home"
               className="rounded-full border border-white/15 px-3 py-2 text-sm text-slate-200 transition-colors hover:border-[#00f0ff]/60 hover:text-[#00f0ff] sm:px-4"
