@@ -210,12 +210,12 @@ function HomePage() {
       <SiteBackground />
       <PageLoadingOverlay />
       <style>{`
-        :root { color-scheme: light; }
+        :root { color-scheme: dark; }
         *, *::before, *::after { box-sizing: border-box; }
         html { scroll-behavior: smooth; }
         .font-display { font-family: 'Space Grotesk', sans-serif; }
         ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #e6f5ef; }
+        ::-webkit-scrollbar-track { background: #061a40; }
         ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #00f0ff, #6366f1); border-radius: 4px; }
         @keyframes scrollWheel {
           0% { transform: translateY(0); opacity: 1; }
